@@ -93,8 +93,8 @@ class TestQiniCoefficient:
         random_scores = rng.random(n)
 
         qini = qini_coefficient(outcome, random_scores, treatment)
-        # Random model should be close to 0 (not necessarily exact due to randomness)
-        assert abs(qini) < 0.1
+        # With n²-normalization, random model converges to 0; tolerance for finite-sample variance
+        assert abs(qini) < 0.01
 
     def test_returns_float(self, dataset):
         y = np.array([d["outcome"] for d in dataset])

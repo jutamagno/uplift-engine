@@ -179,5 +179,7 @@ def qini_coefficient(
         )
 
     random_baseline = uplift_curve[-1] * np.arange(1, n + 1) / n
-    qini = np.trapz(uplift_curve - random_baseline) / n
+    # Normalize by n² so the coefficient is scale-invariant across dataset sizes.
+    # A random model converges to 0; a perfect model to a positive constant.
+    qini = np.trapezoid(uplift_curve - random_baseline) / (n ** 2)
     return float(qini)
