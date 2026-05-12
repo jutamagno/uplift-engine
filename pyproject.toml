@@ -1,0 +1,14 @@
+[project]
+name = "uplift-engine"
+version = "0.1.0"
+description = "Causal uplift modeling for ad campaign optimization with RTB simulation"
+requires-python = ">=3.11"
+dependencies = [
+    "scikit-learn>=1.5",
+    "numpy>=1.26",
+    "fastapi>=0.111",
+    "uvicorn[standard]>=0.30",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
